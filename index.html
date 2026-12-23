@@ -360,17 +360,44 @@ body.ingame{overflow:hidden;height:100%}html:has(body.ingame){overflow:hidden}
 .lets button{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:12px;font-weight:800;text-align:left;width:100%;box-sizing:border-box;margin-bottom:6px}.lets button:disabled{opacity:.4}
 .dotn{color:var(--red)!important}
 </style>
+<style>
+/* ===== v7 interfaz ===== */
+.ic7{width:25px;height:25px;color:var(--brass);display:block}
+#home{padding-top:0;gap:16px}
+.hero{position:relative;margin:calc(-1*env(safe-area-inset-top,0px)) calc(-1*max(16px,env(safe-area-inset-left,0px))) -46px;height:calc(212px + env(safe-area-inset-top,0px));overflow:hidden}
+#heroArt,#heroArt svg{position:absolute;inset:0;width:100%;height:100%}.hero::after{content:"";position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(transparent,var(--bg))}
+.flk{animation:flk7 5s infinite}@keyframes flk7{0%,92%,100%{opacity:1}94%{opacity:.45}97%{opacity:.9}}
+.hero h1{position:absolute;left:18px;bottom:64px;z-index:2;font-size:35px;line-height:.95;text-shadow:0 2px 14px rgba(0,0,0,.65)}.hero h1 i{color:var(--brass)}
+.htop{position:absolute;z-index:3;top:calc(10px + env(safe-area-inset-top,0px));left:16px;right:16px;display:flex;gap:7px;align-items:center}.htop .pill{background:rgba(16,13,18,.62);border-color:rgba(255,255,255,.14)}.htop button{margin-left:auto;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:rgba(16,13,18,.62);border:1px solid rgba(255,255,255,.14)}.htop .ic7{color:var(--ink)}
+.folder{z-index:3;margin-top:14px}.folder .stamp{bottom:80px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo button{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}.duo b{font-family:var(--f-display);font-weight:400;font-size:20px;margin-top:5px}.duo small{color:var(--mute);font-weight:700;font-size:13px;line-height:1.35}
+#hDaily{display:flex}#hDaily.done{border-color:var(--green)}#hDaily.done small{color:#79c48f}
+.career{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:13px}.career .rank{background:none;border:0;padding:0}.career .chapters{gap:0;position:relative}.career .chapters::before{content:"";position:absolute;left:8%;right:8%;top:14px;height:2px;background:var(--line)}
+.career .chapters div{background:none!important;border:0;padding:0;font-size:12px;position:relative;color:var(--mute);opacity:1}.career .chapters b{width:28px;height:28px;margin:0 auto 5px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:#4a3514;border:2px solid var(--brass);color:#f6dca4;box-sizing:border-box}.career .chapters .cur{color:var(--brass)}.career .chapters .cur b{background:var(--brass);color:#21170a;box-shadow:0 0 0 4px rgba(217,166,72,.22)}.career .chapters .lock b{background:var(--bg2);border-color:var(--line);font-size:11px}.career .chapters .lock{color:#887c78}
+.menu{grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}.menu button{border:0;border-radius:0;background:var(--bg2);padding:14px 4px 13px;gap:6px;font-size:13.5px}.menu button small{font-size:12px}
+/* partida */
+#legend{display:none}
+.gbar h2{font-size:15px;line-height:1.12}.gbar h2 span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.rlbs{position:absolute;inset:0;pointer-events:none;z-index:4}.rlbs span{position:absolute;padding-top:2.5px;text-align:center;font-family:var(--f-body);font-weight:800;line-height:1;color:#2b1c12;white-space:nowrap;text-shadow:0 0 3px rgba(255,248,230,.95),0 0 5px rgba(255,248,230,.8)}
+.board.reveal .rlbs{opacity:0}
+.co.c{top:auto;bottom:3px}
+.cell::before{background:none}.cell.f0::before{background:repeating-linear-gradient(90deg,rgba(60,35,10,.13) 0 1px,transparent 1px 12px)}.cell.f1::before{background:conic-gradient(rgba(255,255,255,.17) 25%,transparent 0 50%,rgba(255,255,255,.17) 0 75%,transparent 0) 0 0/16px 16px}.cell.f2::before{background:repeating-linear-gradient(45deg,rgba(50,25,60,.09) 0 2px,transparent 2px 9px),repeating-linear-gradient(-45deg,rgba(50,25,60,.09) 0 2px,transparent 2px 9px)}.cell.f3::before{background:repeating-linear-gradient(0deg,rgba(80,30,10,.13) 0 1px,transparent 1px 10px)}.cell.f4::before{background:radial-gradient(rgba(20,50,80,.17) 1.2px,transparent 1.6px) 0 0/9px 9px}.cell.f5::before{background:linear-gradient(rgba(70,60,10,.14) 1px,transparent 1px) 0 0/14px 14px,linear-gradient(90deg,rgba(70,60,10,.14) 1px,transparent 1px) 0 0/14px 14px}
+.cell .obj{filter:drop-shadow(0 2px 1px rgba(30,15,5,.35))}
+.vw7{display:flex;background:rgba(42,32,24,.1);border-radius:11px;padding:3px;margin:-2px 0 11px;font-family:var(--f-body)}.vw7 button{flex:1;min-height:36px;border-radius:9px;font-weight:800;font-size:13px;color:#5d4d3e}.vw7 .on{background:#fff8ea;color:var(--pink-ink);box-shadow:0 1px 4px rgba(42,32,24,.25)}
+.al7{padding:6px 0 4px;border-top:1.5px solid rgba(42,32,24,.2)}.al7:first-of-type{border-top:0}.al7 header{display:flex;align-items:center;gap:8px;font-family:var(--f-body);font-size:15px}.al7 header span{font-size:22px}.al7 header b{flex:1}.al7.cur header b{color:var(--red)}.al7 .line{padding:5px 0;font-size:13.5px}.al7 .seal{padding:4px 6px;font-size:10.5px}
+.tbtn,.ibtn,.back{transition:transform .12s}
+@media(max-height:700px){.hero{height:calc(176px + env(safe-area-inset-top,0px))}.hero h1{font-size:32px}}
+</style>
 </head>
 <body>
 
 
 <div id="rain"></div><div id="flash"></div>
 <section class="screen" id="home">
-  <div class="brand">
+  <div class="hero"><div id="heroArt"></div>
+    <div class="htop"><span class="pill" id="hCoffee">☕ 3</span><span class="pill" id="hStreak">🔥 0 días</span><button id="mSet" aria-label="Ajustes"><svg class="ic7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3.500v2.300M12 18.200v2.300M3.500 12h2.300M18.200 12h2.300M6 6l1.600 1.600M16.400 16.400L18 18M18 6l-1.600 1.600M7.600 16.400L6 18"/></svg></button></div>
     <h1>Mansión<br><i>Medianoche</i></h1>
-    <div class="pills"><span class="pill" id="hCoffee">☕ 3</span><span class="pill" id="hStreak">🔥 0 días</span></div>
   </div>
-  <div class="rank" id="hRank"></div>
   <button class="folder" id="hOpen">
     <span class="stamp">CONFIDENCIAL</span>
     <span class="no" id="hNo">EXPEDIENTE Nº 1</span>
@@ -378,18 +405,16 @@ body.ingame{overflow:hidden;height:100%}html:has(body.ingame){overflow:hidden}
     <p id="hDesc"></p>
     <span class="open" id="hBtn">ABRIR EXPEDIENTE</span>
   </button>
-  <div class="chapters" id="hCh"></div>
-  <button class="daily" id="hDaily"><span>🗝️</span><span><b>Caso del día</b><small id="hDailyS">Un misterio nuevo cada día · +2 ☕</small></span></button>
-  <div class="menu">
-    <button id="mHelp"><span>📖</span>Ayuda</button>
-    <button id="mAch"><span>🏆</span>Logros <small id="mAchN">0/12</small></button>
-    <button id="mArch"><span>🗄️</span>Archivo</button>
-    <button id="mSet"><span>⚙️</span>Ajustes</button>
-    <button id="mFree"><span>🧩</span>Caso libre</button>
-    <button id="mCal"><span>🗓️</span>Calendario</button>
-    <button id="mLet"><span>✉️</span>Cartas <small id="mLetN"></small></button>
-    <button id="mStat"><span>📊</span>Récords</button>
-  </div>
+  <div class="duo"><button id="hDaily"><svg class="ic7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="4.300"/><path d="M11 11l9 9M16.500 16.500l2.300-2.300M14 14l1.800-1.800"/></svg><b>Caso del día</b><small id="hDailyS"></small></button><button id="mFree"><svg class="ic7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4.200a2.300 2.300 0 114 0H16v4a2.300 2.300 0 110 4v3.500H4z"/></svg><b>Caso libre</b><small>A tu medida, o reta a alguien</small></button></div>
+  <div class="career"><div class="rank" id="hRank"></div><div class="chapters" id="hCh"></div></div>
+  <nav class="menu">
+    <button id="mLet"><svg class="ic7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13.5" rx="1.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/><circle cx="12" cy="14" r="1.6" fill="currentColor"/></svg>Cartas <small id="mLetN"></small></button>
+    <button id="mCal"><svg class="ic7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M14.5 14.2a2.6 2.6 0 11-3.2-1.2 2 2 0 003.2 1.2z" fill="currentColor"/></svg>Calendario</button>
+    <button id="mArch"><svg class="ic7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 9h16M4 15h16M10 6h4M10 12h4M10 18h4"/></svg>Archivo</button>
+    <button id="mAch"><svg class="ic7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 01-10 0zM7 5.5H3.8c0 3 1.2 4.6 3.6 5M17 5.5h3.2c0 3-1.2 4.6-3.6 5M12 14v3.5M8 20.5h8M9.5 17.5h5"/></svg>Logros <small id="mAchN">0/12</small></button>
+    <button id="mStat"><svg class="ic7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.5h16M6.5 17v-5M12 17V5M17.5 17V9"/></svg>Récords</button>
+    <button id="mHelp"><svg class="ic7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.8V18.500c3.500-.3 6.500.2 8.500 1.700 2-1.500 5-2 8.500-1.700V4.800C17 4.500 14 5 12 6.500zM12 6.500v13.700"/></svg>Ayuda</button>
+  </nav>
 </section>
 
 <section class="gscreen" id="game" hidden>
@@ -760,9 +785,10 @@ function caseTitle(cs,lk,key){const L=LOCS[lk];return L.titles[hashStr(key+'t')%
 const CASEC=new Map();
 function getCase(l,key,chO){if(!CASEC.has(key)){if(CASEC.size>8)CASEC.clear();CASEC.set(key,genCase(l,key,chO))}return CASEC.get(key)}
 function renderHome(){
+  $('#heroArt').innerHTML=heroSVG(S.solved);
   $('#hCoffee').textContent='☕ '+S.coffee;$('#hStreak').textContent='🔥 '+streakNow()+' días';
   const {r,nx}=rankOf(S.solved),pct=nx?Math.round((S.solved-r[1])/(nx[1]-r[1])*100):100;
-  $('#hRank').innerHTML=`<span class="badge">${r[2]}</span><span class="bar"><b>${r[0]}</b><small>${S.solved} casos · ${S.stars} ⭐ · ${S.pts.toLocaleString('es-ES')} pts${nx?' · '+(nx[1]-S.solved)+' para '+nx[0]:''}</small><div class="meter"><i style="width:${pct}%"></i></div></span>`;
+  $('#hRank').innerHTML=`<span class="badge">${r[2]}</span><span class="bar"><b>${r[0]}</b><small>${S.solved} casos · ${S.stars} ⭐${nx?' · '+(nx[1]-S.solved)+' para '+nx[0]:' · '+S.pts.toLocaleString('es-ES')+' pts'}</small><div class="meter"><i style="width:${pct}%"></i></div></span>`;
   const key='L'+S.level,cs=getCase(S.level,key),ch=chapterOf(S.level),lk=locKey(S.level,key),L=LOCS[lk];
   $('#hNo').textContent='EXPEDIENTE Nº '+S.level+' · '+L.ico+' '+L.n.toUpperCase();
   $('#hTitle').textContent=caseTitle(cs,lk,key);
@@ -770,7 +796,7 @@ function renderHome(){
   $('#hBtn').textContent=S.ip[key]?'CONTINUAR INVESTIGACIÓN':'ABRIR EXPEDIENTE';
   $('#hCh').innerHTML=[1,2,3,4,5,6].map(i=>`<div class="${i===ch.id?'cur':i>ch.id?'lock':''}"><b>${i>ch.id?'🔒':i}</b>${CH[i].s}</div>`).join('');
   const dn=S.daily[today()];$('#hDaily').classList.toggle('done',!!dn);
-  $('#hDailyS').textContent=dn?'✓ Resuelto hoy. Vuelve mañana':'Un misterio nuevo cada día · +2 ☕';
+  $('#hDailyS').textContent=dn?'✓ Resuelto. Mañana, otro':'Nuevo cada día · +2 ☕';
   const ul=LETTERS.filter((l,i)=>S.level>=l[0]&&!S.letters[i]).length;$('#mLetN').textContent=ul?'● nueva':'';$('#mLetN').className=ul?'dotn':'';const got=ACH.filter(a=>S.ach[a[0]]).length;$('#mAchN').textContent=got+'/'+ACH.length;
 }
 function show(id){$('#home').hidden=id!=='home';$('#game').hidden=id!=='game';document.body.classList.toggle('ingame',id==='game');scrollTo(0,0);if(id==='home')renderHome()}
@@ -803,7 +829,7 @@ function sText(cl,pp){const p=pp??cl.p,g=p===V()?'a':gd(p),Q=cl.q!=null?`<b>${nm
     case 'diff':return`No estuve en la misma estancia que ${Q}.`;
     case 'above':return`Estaba en una fila más arriba que ${Q}.`;
     case 'leftof':return`Estaba en una columna más a la izquierda que ${Q}.`;
-    case 'door':return`Donde yo estaba había una puerta que daba a ${RM(cl.v).a}.`;
+    case 'door':return`Donde yo estaba había una puerta que daba ${('a '+RM(cl.v).a).replace(/^a el /,'al ')}.`;
     case 'alone':return`Nunca estuve a solas con ${G.cs.victim}.`;
   }return''}
 function fText(cl){const ch=LOC().chair;
@@ -860,8 +886,8 @@ function build(){
   const cs=G.cs,n=cs.n,b=$('#board'),pal=LOC().pal;b.style.setProperty('--n',n);b.className='board';b.innerHTML='';
   const thin='1px solid rgba(30,20,20,.14)',thick='3px solid var(--wall)';
   const feet=new Set(cs.clues.filter(c=>c.t==='foot').map(c=>c.v)),coo=cs.clues.some(c=>c.t==='row'||c.t==='col');
-  for(let i=0;i<n*n;i++){const r=i/n|0,c=i%n,d=document.createElement('div');d.className='cell'+(cs.obj[i]==='rug'?' rug':'');d.dataset.i=i;
-    d.style.background=pal[cs.room[i]];
+  for(let i=0;i<n*n;i++){const r=i/n|0,c=i%n,d=document.createElement('div');d.className='cell'+(cs.obj[i]==='rug'?' rug':'');d.dataset.i=i;d.classList.add('f'+cs.room[i]);
+    d.style.backgroundColor=pal[cs.room[i]];
     if(r>0)d.style.borderTop=cs.room[i-n]!==cs.room[i]?thick:thin;
     if(c>0)d.style.borderLeft=cs.room[i-1]!==cs.room[i]?thick:thin;
     const o=cs.obj[i],oe=o?objEmoji(o):'';
@@ -872,6 +898,7 @@ function build(){
       return j===i+1?`<i class="door" style="left:calc(${(c+1)*u}% - 3.5px);top:${(r+.2)*u}%;width:7px;height:${.6*u}%"></i>`
                     :`<i class="door" style="top:calc(${(r+1)*u}% - 3.5px);left:${(c+.2)*u}%;height:7px;width:${.6*u}%"></i>`}).join('');
     b.appendChild(dv)}
+  b.insertAdjacentHTML('beforeend',roomLabels(cs));
   $('#legend').innerHTML=cs.roomIds.map((id,q)=>`<span><i style="background:${pal[q]}"></i>${LOC().rooms[id].n}</span>`).join('');
 }
 function stmtState(cl){const tv=truthOf(cl,G.place,G.cs);if(tv==null)return'';
@@ -1157,7 +1184,7 @@ function setHTML(){return`<h2>Ajustes</h2>
   <button class="ghost" data-act="bkOut">💾 Guardar copia de seguridad</button>
   <button class="ghost" data-act="bkIn">📥 Restaurar una copia</button>
   <button class="ghost danger" data-act="wipe">Borrar todo el progreso</button>
-  <p style="font-size:12px;color:var(--mute);text-align:center">Versión 6 · El progreso se guarda en este dispositivo.</p>
+  <p style="font-size:12px;color:var(--mute);text-align:center">Versión 7 · El progreso se guarda en este dispositivo.</p>
   <button class="btn" data-act="close">Listo</button>`}
 $('#mSet').onclick=()=>openModal(setHTML());
 A.tSound=()=>{S.sound=!S.sound;save();music();$('#sheet').innerHTML=setHTML();sfx.tap()};
@@ -1209,6 +1236,31 @@ A.deduce=()=>{closeModal();const d=deduce();if(!d)return;
 
 const _rp6=renderPanel;renderPanel=function(){_rp6();if(G.ded&&G.phase==='solve')$('#panel').insertAdjacentHTML('afterbegin',`<div class="dedu">🧠 ${G.ded}</div>`)};
 
+// ===================== V7 · INTERFAZ =====================
+function heroSVG(n){const W=[];const add=(x,y,w=9,h=13)=>W.push([x,y,w,h]);
+  for(const y of[104,128])for(const x of[214,232,268,286,322,340])add(x,y);add(250,84);add(304,84);add(277,62,10,15);add(222,80);add(340,80);[214,340].forEach(x=>add(x,152));[238,316].forEach(x=>add(x,152));
+  const ord=[14,7,2,10,5,12,0,9,16,3,11,6,18,1,8,13,4,15,17],lit=new Set(ord.slice(0,Math.min(ord.length,n)));
+  return`<svg viewBox="0 0 390 210" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="La mansión de noche. ${Math.min(n,ord.length)} ventanas encendidas"><defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17131f"/><stop offset=".65" stop-color="#33263a"/><stop offset="1" stop-color="#59394a"/></linearGradient><radialGradient id="hm"><stop offset="0" stop-color="#f4e3b8" stop-opacity=".5"/><stop offset="1" stop-color="#f4e3b8" stop-opacity="0"/></radialGradient></defs>
+  <rect width="390" height="210" fill="url(#hs)"/><circle cx="190" cy="52" r="60" fill="url(#hm)"/><circle cx="190" cy="52" r="20" fill="#f1e2bd"/><circle cx="183" cy="47" r="3.500" fill="#d9c799"/><circle cx="196" cy="59" r="2.500" fill="#d9c799"/>
+  <path d="M0 172Q70 140 150 164T390 150V210H0z" fill="#1d1620"/>
+  <g fill="#110d14"><path d="M206 176V96l22-22 22 22v-6l32-38 32 38v6l22-22 22 22v80z"/><path d="M226 74V56h6v14zM334 74V52h6v20z"/><path d="M279 52l3-16 3 16z"/><rect x="198" y="172" width="168" height="8"/></g>
+  <path d="M274 176v-18a8 8 0 0116 0v18z" fill="${n?'#e0a848':'#2a2029'}"/>
+  ${W.map((w,i)=>`<rect x="${w[0]}" y="${w[1]}" width="${w[2]}" height="${w[3]}" rx="1" fill="${lit.has(i)?'#ffc861':'#2c222d'}"${lit.has(i)&&i%4===0?' class="flk"':''}/>`).join('')}
+  <g stroke="#0c090e" stroke-width="3" fill="none" stroke-linecap="round"><path d="M372 180c-2-30 4-44-2-70M371 140l14-20M370 128l-12-16M20 190c2-24-2-36 2-56M21 160l-12-16M22 150l12-12"/></g>
+  <path d="M0 184Q100 170 200 180T390 178V210H0z" fill="#100d12"/></svg>`}
+// nombre de cada estancia escrito en su propio suelo
+function roomLabels(cs){const n=cs.n,u=100/n;return`<div class="rlbs">${cs.roomIds.map((id,q)=>{let best=null;
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++){if(cs.room[r*n+c]!==q||(c&&cs.room[r*n+c-1]===q))continue;let e=c;while(e+1<n&&cs.room[r*n+e+1]===q)e++;const L=e-c+1,sc=Math.min(L,3)*10-r*.1;if(!best||sc>best.sc)best={r,c,L,sc}}
+  const nm=LOC().rooms[id].n,w=Math.min(best.L,3),fs=Math.min(.165,w*.97/(nm.length*.54));return`<span style="left:${best.c*u}%;top:${best.r*u}%;width:${w*u}%;font-size:calc(100cqw/${n}*${Math.max(.118,fs).toFixed(3)})">${nm}</span>`}).join('')}</div>`}
+// ver una ficha o todas las declaraciones a la vez
+const _rp7=renderPanel;renderPanel=function(){_rp7();if(G.phase!=='solve')return;const P=$('#panel'),cs=G.cs;
+  const seg=`<div class="vw7"><button data-vw="0" class="${S.allv?'':'on'}">Ficha</button><button data-vw="1" class="${S.allv?'on':''}">Todo lo que dicen</button></div>`;
+  if(!S.allv){P.insertAdjacentHTML('afterbegin',seg);return}
+  const row=p=>{const st=G.stamps[p],L=p===V()?personClues(p).filter(c=>c.t!=='foot').map(c=>lineHTML(c,fText(c))):personClues(p).map(c=>lineHTML(c,`<span class="quote">${sText(c)}</span>`));
+    return L.length?`<section class="al7${G.view===p?' cur':''}"><header><span>${em(p)}</span><b>${nm(p)}</b>${p!==V()&&cs.ch.liar?`<button class="seal ${st===1?'l':st===2?'t':''}" data-seal="${p}">${st===1?'MIENTE':st===2?'VERDAD':'SIN SELLO'}</button>`:''}</header>${L.join('')}</section>`:''};
+  P.innerHTML=seg+(G.ded?`<div class="dedu">🧠 ${G.ded}</div>`:'')+row(V())+range(V()).map(row).join('')};
+$('#panel').addEventListener('click',e=>{const b=e.target.closest('[data-vw]');if(!b||!G)return;S.allv=+b.dataset.vw;save();sfx.tap();renderPanel();$('#panel').scrollTop=0});
+
 // ===================== CASO LIBRE · CÓDIGOS =====================
 // código: tamaño + escenario + reglas + semilla  ·  p. ej. 60LPH-7K2QF
 const FR=[['L','Mentiras','liar'],['P','Puertas','doors'],['H','Huellas','feet'],['C','Cómplice','acc']];
@@ -1248,7 +1300,7 @@ function calModal(){const now=new Date();calM=calM||new Date(now.getFullYear(),n
   const name=calM.toLocaleDateString('es-ES',{month:'long',year:'numeric'});const done=Object.keys(S.daily).length;
   openModal(`<h2>Calendario</h2><div class="calh"><button data-act="calP" aria-label="Mes anterior" ${dstr(calM)<=DAY0?'disabled style="opacity:.2"':''}>‹</button><span>${name}</span><button data-act="calN" aria-label="Mes siguiente" ${y===now.getFullYear()&&m===now.getMonth()?'disabled style="opacity:.2"':''}>›</button></div>
   <div class="cal">${'LMXJVSD'.split('').map(d=>`<i>${d}</i>`).join('')}${'<b></b>'.repeat(off)}${range(nd).map(i=>{const d=dstr(new Date(y,m,i+1));return d>t||d<DAY0?`<span>${i+1}</span>`:`<button data-act="calD" data-d="${d}" class="${S.daily[d]?'ok':''} ${d===t?'td':''}">${i+1}</button>`}).join('')}</div>
-  <p style="font-size:13px;text-align:center;color:var(--mute)">${done} resueltos. Recupera los que te perdiste: dan +1 ☕, pero no cuentan para la racha.</p><button class="ghost" data-act="close">Cerrar</button>`)}
+  <p style="font-size:13px;text-align:center;color:var(--mute)">${done===1?'1 resuelto':done+' resueltos'}. Recupera los que te perdiste: dan +1 ☕, pero no cuentan para la racha.</p><button class="ghost" data-act="close">Cerrar</button>`)}
 A.calP=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()-1,1);calModal()};A.calN=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);calModal()};
 A.calD=b=>{const d=b.dataset.d;closeModal();if(d===today()&&!S.daily[d])startCase('daily');else startCase('old',d)};
 $('#mCal').onclick=()=>{calM=null;calModal()};
